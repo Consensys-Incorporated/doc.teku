@@ -32,6 +32,10 @@ You can specify Teku options:
 If you specify an option in multiple places, the order of priority is command line, environment
 variable, configuration file.
 
+Options listed in this reference are stable.
+[Experimental options](../../how-to/configure/use-config-file.md#stable-and-experimental-options)
+start with `--X` and can change or be removed without notice.
+
 ## Using autocomplete
 
 If using Bash or Z shell, you can enable autocomplete support by navigating to the `build` folder
