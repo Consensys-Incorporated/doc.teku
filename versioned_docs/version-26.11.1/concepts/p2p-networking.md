@@ -28,7 +28,7 @@ falls back to TCP.
 
 ## Peer discovery and ENR
 
-Teku uses [discovery v5](https://github.com/ethereum/devp2p/tree/master/discv5) over UDP to find
+Teku uses [discovery v5](https://github.com/ethereum/network-specs/tree/master/discovery/discv5) over UDP to find
 peers on the network.
 Discovery starts from a set of [bootnodes](../how-to/find-and-connect/run-a-bootnode.md) and lets nodes
 locate each other dynamically.
