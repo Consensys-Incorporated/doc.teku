@@ -26,7 +26,8 @@ Set `<data-path>` using the [`--data-path`](../reference/cli/index.md#data-base-
 
 :::
 
-Teku provides command line options to [import] or [export] the slashing protection file, and to [repair] slashing protection files.
+Teku provides subcommands to [import] or [export] the slashing protection file, and to [repair]
+slashing protection files.
 
 :::warning
 
@@ -72,10 +73,11 @@ You can obtain the `genesisValidatorsRoot` value by using the [`/eth/v1/beacon/g
 
 These rules guarantee the validator does not sign anything that is slashable.
 
-## Repair slashing protection files
+## How `repair` works
 
-Use the [`repair`](../how-to/prevent-slashing/repair-slashing-protection.md) command line option to
-fix a damaged slashing protection file by writing a minimum slot into it.
+The [`repair`](../how-to/prevent-slashing/repair-slashing-protection.md) subcommand fixes a damaged
+slashing protection file by writing a minimum slot into it.
+A file is damaged if it's empty, can't be read, or is missing a value, and valid otherwise.
 The validator can't sign a block or attestation from before that slot.
 That protects the validator when Teku has no reliable record of what the validator has already signed.
 With [`--update-all-enabled`](../reference/cli/subcommands/slashing-protection.md#update-all-enabled), `repair` also creates a file for a validator key that has none.
@@ -83,23 +85,34 @@ With [`--update-all-enabled`](../reference/cli/subcommands/slashing-protection.m
 The [`repair`](../reference/cli/subcommands/slashing-protection.md#repair) subcommand reads the `<validator-pubkey>.yml` files in the `slashprotection` directory under the validator client data directory.
 It ignores files whose name isn't a validator public key.
 
-`repair` sets a repair slot in each file it updates:
+`repair` writes a repair slot into each file it updates.
+It sets:
 
-- `lastSignedBlockSlot` is set to the repair slot.
-- `lastSignedAttestationSourceEpoch` and `lastSignedAttestationTargetEpoch` are set to the epoch of the repair slot.
+- `lastSignedBlockSlot` to the repair slot.
+- `lastSignedAttestationSourceEpoch` and `lastSignedAttestationTargetEpoch` to the epoch of the
+  repair slot.
 
 By default, the repair slot is the current slot plus one epoch, so your validators miss at most one epoch of duties.
 Teku determines the current slot from the network's initial state, or from its genesis state if the network has no initial state.
-You can set the repair slot yourself with the [`--slot`](../reference/cli/subcommands/slashing-protection.md#slot) option.
+The [`--slot`](../reference/cli/subcommands/slashing-protection.md#slot) option sets a different
+repair slot.
 
 `repair` only raises values.
 If a file already has a higher value, `repair` keeps it.
 This means `repair` can't undo a repair slot that was too high.
 To lower the values, [edit the slashing protection files](../how-to/prevent-slashing/repair-slashing-protection.md#lower-the-repair-slot-values).
 
-When Teku determines the repair slot from the network, it also checks that existing files belong to that network.
-Teku uses each file's `genesisValidatorsRoot` for that check.
+When Teku computes the repair slot, it also checks that existing files belong to the same network.
+It compares each file's `genesisValidatorsRoot` with the value for that network.
 If any file belongs to a different network, `repair` stops without changing anything.
+
+The check has these limits:
+
+- It only covers valid files that have a `genesisValidatorsRoot`.
+  Files that `repair` creates or rewrites have no `genesisValidatorsRoot` until the validator next signs.
+- It doesn't run when you set [`--slot`](../reference/cli/subcommands/slashing-protection.md#slot).
+
+If Teku can't check any file, it displays a note that the network couldn't be verified, and continues.
 
 ## Migrate the slashing protection file
 
