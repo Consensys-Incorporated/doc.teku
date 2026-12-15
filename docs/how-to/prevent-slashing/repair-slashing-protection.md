@@ -6,12 +6,19 @@ sidebar_position: 2
 # Repair slashing protection files
 
 Use [`teku slashing-protection repair`][repair-cli] to fix damaged [slashing protection] files.
-It writes a minimum slot, called the repair slot, into each validator's file.
+A file is damaged if it's empty, can't be read, or is missing a value, and valid otherwise.
+`repair` writes a minimum slot, called the repair slot, into each file it updates.
 The validator then can't sign a block or attestation from before that slot.
-By default, the repair slot is the current slot plus one epoch.
+That protects the validator when Teku has no reliable record of what the validator has already
+signed.
+By default, the repair slot is the current slot plus one epoch, so your validators miss at most one
+epoch of duties.
 With [`--update-all-enabled`](#update-all-files-and-create-missing-ones), `repair` also creates
 files that are missing.
-Before you run `repair`, read [how `repair` works][how-repair-works].
+
+`repair` reads the `<validator-pubkey>.yml` files in the `slashprotection` directory under the
+validator client data directory.
+It ignores files whose name isn't a validator public key.
 
 Use `repair` to:
 
@@ -100,6 +107,13 @@ See [Where `repair` finds validator keys](#where-repair-finds-validator-keys).
    Are you sure you wish to continue (yes/no)?
    ```
 
+   The output names the two values Teku writes to each rewritten file:
+
+   - `block slot` is the repair slot.
+     Teku writes it to `lastSignedBlockSlot`.
+   - `attestation source/target` is the epoch of the repair slot.
+     Teku writes it to `lastSignedAttestationSourceEpoch` and `lastSignedAttestationTargetEpoch`.
+
 1. Type `yes` to update the files.
    Any other answer cancels the repair without changing anything.
 
@@ -126,6 +140,8 @@ In addition to rewriting damaged files, Teku:
   Files keep their `genesisValidatorsRoot`.
 - Creates a file for each [validator key it finds](#where-repair-finds-validator-keys) that has
   none.
+  Created files have the same values as rewritten files, and no `genesisValidatorsRoot` until the
+  validator next signs.
   If the `slashprotection` directory doesn't exist, Teku creates it, as long as it found at least
   one validator key.
 
@@ -168,6 +184,8 @@ so.
 
 ## Set the repair slot
 
+Teku determines the current slot from the network's initial state, or from its genesis state if the
+network has no initial state.
 Use [`--slot`][slot] to set the repair slot yourself, for example on a network without an initial
 or genesis state such as `minimal`:
 
@@ -192,7 +210,6 @@ If the repair slot was too high, your validators can't sign until the network re
 <!-- links -->
 
 [slashing protection]: ../../concepts/slashing-protection.md
-[how-repair-works]: ../../concepts/slashing-protection.md#how-repair-works
 [file-format]: ../../concepts/slashing-protection.md#validator-slashing-protection-file
 [import a slashing protection file]: use-a-slashing-protection-file.md#import-a-slashing-protection-file
 [key manager API]: https://ethereum.github.io/keymanager-APIs/
