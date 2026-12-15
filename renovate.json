@@ -29,6 +29,13 @@
       "groupName": "npm dependencies"
     },
     {
+      "description": "Hold TypeScript majors: @typescript-eslint/parser 8 supports TypeScript below 6.1 only, so npm can't resolve a lockfile with TypeScript 7. Remove when the parser supports it",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["typescript"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Keep the docs-link-check jobs on ubuntu-24.04; the action applies its Chrome sandbox fix on 24.04 only",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["github-runner"],
