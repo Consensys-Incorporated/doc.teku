@@ -51,11 +51,11 @@ to `0`.
 
 :::
 
-## 2. Configure builders per validator (optional)
+## 2. Use a proposer configuration file (optional) {#2-configure-builders-per-validator-optional}
 
-Use a [proposer configuration file](use-proposer-config-file.md) to override the builder options for
-specific validators.
-Add the following attributes to `builder`, in `default_config` or in a `proposer_config` entry:
+If you use a [proposer configuration file](use-proposer-config-file.md), set the following attributes
+under `builder` in `default_config` for all validators or in a `proposer_config` entry for a specific
+validator:
 
 - `enabled` - Requests bids from builders. The default is `true` from Glamsterdam.
 - `min_bid`, `builder_boost_factor` - Override both the `--builder-*` and `--p2p-builder-*` options.
