@@ -41,8 +41,6 @@ Teku still uses it as the default gas limit for proposer preferences.
 <summary>Experimental options to remove</summary>
 
 On your beacon node, remove `--Xmetrics-block-publishing-timing-tracking-warning-builder-threshold`.
-Keep any `--Xbuilder-circuit-breaker-*` options and `--Xuse-should-override-builder-flag`.
-Teku still uses them to select bids after Glamsterdam.
 
 On your validator client, remove:
 
