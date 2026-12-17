@@ -12,12 +12,12 @@ Your validator client requests bids from builders, so you no longer need [MEV-Bo
 
 :::caution
 
-You can [stop MEV-Boost and remove legacy options](#stop-mev-boost-and-remove-legacy-options)
+You can [stop MEV-Boost and remove legacy options](#when-you-can-stop-mev-boost-and-remove-legacy-options)
 only after the Glamsterdam upgrade finalizes.
 
 :::
 
-## 1. Set the builder options
+## 1. Set the new builder options
 
 By default, Teku doesn't request bids from any builder, and compares bids received over p2p with the local payload.
 Set `--builder-urls` to also request bids from specific builders.
@@ -51,7 +51,7 @@ to `0`.
 
 :::
 
-## 2. Use a proposer configuration file (optional) {#2-configure-builders-per-validator-optional}
+## 2. Use a proposer configuration file (optional)
 
 If you use a [proposer configuration file](use-proposer-config-file.md), set the following attributes
 under `builder` in `default_config` for all validators or in a `proposer_config` entry for a specific
@@ -126,7 +126,7 @@ validator's builders at runtime:
 - `POST /eth/v1/validator/{pubkey}/builder_config` - Replace the configuration.
 - `DELETE /eth/v1/validator/{pubkey}/builder_config` - Remove the configuration.
 
-## When you can stop MEV-Boost and remove legacy options {#stop-mev-boost-and-remove-legacy-options}
+## When you can stop MEV-Boost and remove legacy options
 
 After the Glamsterdam upgrade finalizes, you can stop MEV-Boost.
 Remove the following options if you set them.
