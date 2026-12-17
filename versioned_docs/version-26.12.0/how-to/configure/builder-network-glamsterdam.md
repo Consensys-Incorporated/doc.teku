@@ -12,8 +12,8 @@ Your validator client requests bids from builders, so you no longer need [MEV-Bo
 
 :::caution
 
-Wait until the Glamsterdam upgrade finalizes before you
-[stop MEV-Boost and remove legacy options](#stop-mev-boost-and-remove-legacy-options).
+You can [stop MEV-Boost and remove legacy options](#stop-mev-boost-and-remove-legacy-options)
+only after the Glamsterdam upgrade finalizes.
 
 :::
 
@@ -126,9 +126,9 @@ validator's builders at runtime:
 - `POST /eth/v1/validator/{pubkey}/builder_config` - Replace the configuration.
 - `DELETE /eth/v1/validator/{pubkey}/builder_config` - Remove the configuration.
 
-## Stop MEV-Boost and remove legacy options
+## When you can stop MEV-Boost and remove legacy options {#stop-mev-boost-and-remove-legacy-options}
 
-After the Glamsterdam upgrade finalizes, stop MEV-Boost.
+After the Glamsterdam upgrade finalizes, you can stop MEV-Boost.
 Remove the following options if you set them.
 If your beacon node also runs your validators, remove both sets of options from the same configuration.
 
