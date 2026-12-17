@@ -136,7 +136,6 @@ On your beacon node, remove the options for requesting and comparing MEV-Boost b
 
 - [`--builder-endpoint`](../../reference/cli/index.md#builder-endpoint)
 - [`--builder-bid-compare-factor`](../../reference/cli/index.md#builder-bid-compare-factor)
-- [`--builder-set-user-agent-header`](../../reference/cli/index.md#builder-set-user-agent-header)
 
 On your validator client, remove
 [`--validators-builder-registration-default-enabled`](../../reference/cli/index.md#validators-builder-registration-default-enabled).
