@@ -10,47 +10,14 @@ The Glamsterdam upgrade enshrines proposer-builder separation (ePBS).
 Builders send bids directly to proposers or over p2p, and the protocol enforces the winning bid.
 Your validator client requests bids from builders, so you no longer need [MEV-Boost](../../concepts/builder-network.md#mev-boost).
 
-## 1. Remove MEV-Boost after the upgrade
-
 :::caution
 
-Wait until the Glamsterdam upgrade finalizes before you stop MEV-Boost or remove its options.
+Wait until the Glamsterdam upgrade finalizes before you
+[stop MEV-Boost and remove legacy options](#stop-mev-boost-and-remove-legacy-options).
 
 :::
 
-### Options to remove after Glamsterdam
-
-Stop MEV-Boost and remove the following options if you set them.
-If your beacon node also runs your validators, remove both sets of options from the same configuration.
-
-On your beacon node, remove the options for requesting and comparing MEV-Boost bids:
-
-- [`--builder-endpoint`](../../reference/cli/index.md#builder-endpoint)
-- [`--builder-bid-compare-factor`](../../reference/cli/index.md#builder-bid-compare-factor)
-- [`--builder-set-user-agent-header`](../../reference/cli/index.md#builder-set-user-agent-header)
-
-On your validator client, remove
-[`--validators-builder-registration-default-enabled`](../../reference/cli/index.md#validators-builder-registration-default-enabled).
-Teku sends signed proposer preferences instead of validator registrations.
-
-Keep [`--validators-builder-registration-default-gas-limit`](../../reference/cli/index.md#validators-builder-registration-default-gas-limit)
-if you set it.
-Teku still uses it as the default gas limit for proposer preferences.
-
-<details>
-<summary>Experimental options to remove</summary>
-
-On your beacon node, remove `--Xmetrics-block-publishing-timing-tracking-warning-builder-threshold`.
-
-On your validator client, remove:
-
-- `--Xvalidators-builder-registration-sending-batch-size`
-- `--Xvalidators-builder-registration-timestamp-override`
-- `--Xvalidators-builder-registration-public-key-override`
-
-</details>
-
-## 2. Set the builder options
+## 1. Set the builder options
 
 By default, Teku doesn't request bids from any builder, and compares bids received over p2p with the local payload.
 Set `--builder-urls` to also request bids from specific builders.
@@ -84,7 +51,7 @@ to `0`.
 
 :::
 
-## 3. Configure builders per validator (optional)
+## 2. Configure builders per validator (optional)
 
 Use a [proposer configuration file](use-proposer-config-file.md) to override the builder options for
 specific validators.
@@ -158,3 +125,36 @@ validator's builders at runtime:
 - `GET /eth/v1/validator/{pubkey}/builder_config` - Get the configuration in use.
 - `POST /eth/v1/validator/{pubkey}/builder_config` - Replace the configuration.
 - `DELETE /eth/v1/validator/{pubkey}/builder_config` - Remove the configuration.
+
+## Stop MEV-Boost and remove legacy options
+
+After the Glamsterdam upgrade finalizes, stop MEV-Boost.
+Remove the following options if you set them.
+If your beacon node also runs your validators, remove both sets of options from the same configuration.
+
+On your beacon node, remove the options for requesting and comparing MEV-Boost bids:
+
+- [`--builder-endpoint`](../../reference/cli/index.md#builder-endpoint)
+- [`--builder-bid-compare-factor`](../../reference/cli/index.md#builder-bid-compare-factor)
+- [`--builder-set-user-agent-header`](../../reference/cli/index.md#builder-set-user-agent-header)
+
+On your validator client, remove
+[`--validators-builder-registration-default-enabled`](../../reference/cli/index.md#validators-builder-registration-default-enabled).
+Teku sends signed proposer preferences instead of validator registrations.
+
+Keep [`--validators-builder-registration-default-gas-limit`](../../reference/cli/index.md#validators-builder-registration-default-gas-limit)
+if you set it.
+Teku still uses it as the default gas limit for proposer preferences.
+
+<details>
+<summary>Experimental options to remove</summary>
+
+On your beacon node, remove `--Xmetrics-block-publishing-timing-tracking-warning-builder-threshold`.
+
+On your validator client, remove:
+
+- `--Xvalidators-builder-registration-sending-batch-size`
+- `--Xvalidators-builder-registration-timestamp-override`
+- `--Xvalidators-builder-registration-public-key-override`
+
+</details>
