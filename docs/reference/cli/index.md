@@ -138,7 +138,6 @@ For example, a builder bid comparison factor of 90 means the builder's payload i
 value is at least 10% greater than what can be built locally.
 
 Set this option to `BUILDER_ALWAYS` to always use the builder bid, unless the bid is invalid.
-
 Applies before the [Glamsterdam upgrade](../../how-to/configure/builder-network-glamsterdam.md) only.
 
 ### `builder-boost-factor`
@@ -218,7 +217,6 @@ builder-endpoint: "http://127.0.0.1:18550"
 </Tabs>
 
 The address for an external [builder endpoint](../../how-to/configure/builder-network.md).
-
 Applies before the [Glamsterdam upgrade](../../how-to/configure/builder-network-glamsterdam.md) only.
 
 ### `builder-max-execution-payment`
@@ -3947,7 +3945,6 @@ validators-builder-registration-default-enabled: true
 
 Enables or disables registering all validators managed by the validator client to the
 [builder endpoint](../../how-to/configure/builder-network.md) when proposing a block.
-
 Applies before the [Glamsterdam upgrade](../../how-to/configure/builder-network-glamsterdam.md) only.
 
 ### `validators-builder-registration-default-gas-limit`
