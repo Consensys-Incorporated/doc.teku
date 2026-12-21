@@ -25,7 +25,7 @@
   "lint-staged": {
     "**/*.{ts,tsx}": "npm run typecheck-staged",
     "**/*.css": "npm run lint:style",
-    "src/**/*.{ts,js,jsx,tsx}": "npm run lint:fix",
+    "src/**/*.{ts,js,jsx,tsx}": "eslint --ext js,jsx,ts,tsx --max-warnings=0 --fix",
     "**/*.{ts,js,tsx,jsx,json}": "prettier --write",
     "**/*.{md,mdx}": "prettier --write"
   },
