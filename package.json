@@ -45,20 +45,20 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.4",
-    "@commitlint/config-conventional": "^19.4",
+    "@commitlint/cli": "^21.0.0",
+    "@commitlint/config-conventional": "^21.0.0",
     "@docusaurus/eslint-plugin": "^3.10.1",
     "@docusaurus/module-type-aliases": "^3.10.1",
     "@docusaurus/tsconfig": "^3.10.1",
     "@docusaurus/types": "^3.10.1",
-    "@typescript-eslint/parser": "^6.13.1",
-    "commitizen": "^4.3.1",
-    "cz-conventional-changelog": "^3.3.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "commitizen": "^6.0.0",
+    "cz-conventional-changelog": "^6.0.0",
     "husky": "^9.1.7",
-    "lint-staged": "^15.5.2",
+    "lint-staged": "^17.0.0",
     "prettier": "^3.9.10",
-    "stylelint": "^16.13.0 ",
-    "stylelint-config-standard": "^39.0.0",
+    "stylelint": "^18.0.0",
+    "stylelint-config-standard": "^41.0.0",
     "tsc-files": "^1.1.4",
     "typescript": "^5.9.3"
   },
@@ -75,14 +75,14 @@
     ]
   },
   "engines": {
-    "node": "24.22.2"
+    "node": "26.15.0"
   },
   "overrides": {
     "minimatch@9.0.3": "11.0.11",
     "serialize-javascript": "7.1.4",
     "tinypool": "2.2.0",
     "sockjs": {
-      "uuid": "11.1.1"
+      "uuid": "14.0.3"
     },
     "websocket-driver": "0.8.3"
   },
