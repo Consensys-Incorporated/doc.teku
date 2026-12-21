@@ -17,7 +17,9 @@ only after the Glamsterdam upgrade finalizes.
 
 :::
 
-## 1. Set the new builder options
+## Request bids from builders
+
+### 1. Set the new builder options
 
 By default, Teku doesn't request bids from any builder, and compares bids received over p2p with the local payload.
 Set `--builder-urls` to also request bids from specific builders.
@@ -51,7 +53,7 @@ to `0`.
 
 :::
 
-## 2. Use a proposer configuration file (optional)
+### 2. (Optional) Use a proposer configuration file
 
 If you use a [proposer configuration file](use-proposer-config-file.md), set the following attributes
 under `builder` in `default_config` for all validators or in a `proposer_config` entry for a specific
